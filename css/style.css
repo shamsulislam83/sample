@@ -1,0 +1,653 @@
+/* === Reset & Base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  min-height: 100vh;
+}
+
+/* === Header === */
+header {
+  background: #16213e;
+  padding: 12px 24px;
+  border-bottom: 2px solid #0f3460;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+header h1 {
+  font-size: 1.4rem;
+  color: #e94560;
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: #0f3460;
+  color: #e0e0e0;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+  background: #1a5276;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-run {
+  background: #27ae60;
+  color: #fff;
+}
+
+.btn-run.running {
+  background: #e74c3c;
+}
+
+.btn-run:hover {
+  background: #2ecc71;
+}
+
+.btn-run.running:hover {
+  background: #c0392b;
+}
+
+.btn-danger {
+  background: #c0392b;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #e74c3c;
+}
+
+.scan-rate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scan-rate label {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.scan-rate input {
+  width: 70px;
+  padding: 4px 6px;
+  border: 1px solid #0f3460;
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 8px;
+}
+
+.status-indicator span {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-stopped {
+  color: #e74c3c;
+}
+
+.status-running {
+  color: #2ecc71;
+}
+
+#scan-counter {
+  color: #aaa;
+}
+
+/* === Main Layout === */
+main {
+  display: flex;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+/* === Ladder Editor === */
+.ladder-editor {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid #0f3460;
+  overflow: hidden;
+}
+
+.ladder-editor > h2 {
+  padding: 10px 16px;
+  font-size: 1rem;
+  background: #16213e;
+  border-bottom: 1px solid #0f3460;
+}
+
+/* === Element Palette === */
+.element-palette {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: #16213e;
+  border-bottom: 1px solid #0f3460;
+  overflow-x: auto;
+}
+
+.element-palette h3 {
+  font-size: 0.8rem;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+.palette-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  background: #1a1a2e;
+  border: 1px solid #0f3460;
+  border-radius: 6px;
+  cursor: grab;
+  transition: border-color 0.2s, background 0.2s;
+  min-width: 80px;
+}
+
+.palette-item:hover {
+  border-color: #e94560;
+  background: #222244;
+}
+
+.palette-item:active {
+  cursor: grabbing;
+}
+
+.palette-item svg {
+  pointer-events: none;
+}
+
+.palette-item svg line,
+.palette-item svg circle,
+.palette-item svg rect {
+  stroke: #e0e0e0;
+}
+
+.palette-item svg text {
+  fill: #e0e0e0;
+}
+
+.palette-item span {
+  font-size: 0.7rem;
+  color: #aaa;
+  white-space: nowrap;
+}
+
+/* === Rungs Container === */
+.rungs-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.empty-message {
+  text-align: center;
+  color: #666;
+  margin-top: 40px;
+  font-style: italic;
+}
+
+/* === Rung === */
+.rung {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.rung-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: #0f3460;
+  font-size: 0.8rem;
+}
+
+.rung-header span {
+  font-weight: 600;
+}
+
+.rung-header .rung-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.rung-header .rung-actions button {
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  background: transparent;
+  border: 1px solid #aaa;
+  color: #aaa;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.rung-header .rung-actions button:hover {
+  background: #e74c3c;
+  border-color: #e74c3c;
+  color: #fff;
+}
+
+.rung-body {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+  padding: 10px 12px;
+  gap: 4px;
+  position: relative;
+}
+
+/* Power rails */
+.rung-body::before,
+.rung-body::after {
+  content: '';
+  width: 4px;
+  background: #0f3460;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.rung-body::before { left: 0; }
+.rung-body::after { right: 0; }
+
+.rung-elements {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 2px;
+  padding: 0 12px;
+  min-height: 50px;
+}
+
+.rung-drop-zone {
+  flex: 1;
+  min-height: 50px;
+  border: 2px dashed transparent;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.rung-drop-zone.drag-over {
+  border-color: #e94560;
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.rung-drop-zone.empty-zone {
+  border-color: #333;
+}
+
+.rung-drop-zone.empty-zone::after {
+  content: 'Drop elements here';
+  color: #555;
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+/* === Ladder Elements === */
+.ladder-element {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.ladder-element:hover {
+  background: rgba(233, 69, 96, 0.15);
+}
+
+.ladder-element .element-label {
+  font-size: 0.65rem;
+  color: #e94560;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.ladder-element .element-value {
+  font-size: 0.6rem;
+  color: #888;
+}
+
+.ladder-element svg line,
+.ladder-element svg circle,
+.ladder-element svg rect {
+  stroke: #e0e0e0;
+  transition: stroke 0.2s;
+}
+
+.ladder-element svg text {
+  fill: #e0e0e0;
+}
+
+.ladder-element.energized svg line,
+.ladder-element.energized svg circle {
+  stroke: #2ecc71;
+}
+
+.ladder-element.energized .element-label {
+  color: #2ecc71;
+}
+
+.ladder-element .delete-btn {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ladder-element:hover .delete-btn {
+  display: flex;
+}
+
+/* Wire between elements */
+.wire {
+  width: 20px;
+  height: 2px;
+  background: #555;
+  flex-shrink: 0;
+}
+
+.wire.energized {
+  background: #2ecc71;
+}
+
+/* === Side Panel === */
+.side-panel {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #16213e;
+}
+
+/* === I/O Panel === */
+.io-panel {
+  border-bottom: 2px solid #0f3460;
+  padding: 10px;
+  flex-shrink: 0;
+}
+
+.io-panel h2 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.io-section {
+  margin-bottom: 10px;
+}
+
+.io-section h3 {
+  font-size: 0.8rem;
+  color: #aaa;
+  margin-bottom: 6px;
+}
+
+.io-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.io-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.io-item label {
+  font-size: 0.65rem;
+  color: #888;
+}
+
+.io-toggle {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: #333;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.3s;
+}
+
+.io-toggle::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #888;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s, background 0.3s;
+}
+
+.io-toggle.on {
+  background: #27ae60;
+}
+
+.io-toggle.on::after {
+  transform: translateX(16px);
+  background: #2ecc71;
+}
+
+.io-indicator {
+  width: 36px;
+  height: 20px;
+  border-radius: 10px;
+  background: #333;
+  border: none;
+  position: relative;
+}
+
+.io-indicator::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #555;
+  top: 2px;
+  left: 10px;
+}
+
+.io-indicator.on {
+  background: #27ae60;
+}
+
+.io-indicator.on::after {
+  background: #2ecc71;
+}
+
+/* === Monitor Panel === */
+.monitor-panel {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+}
+
+.monitor-panel h2 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+#monitor-table-container {
+  flex: 1;
+  overflow-y: auto;
+}
+
+#monitor-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+#monitor-table th {
+  background: #0f3460;
+  padding: 5px 8px;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+#monitor-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid #1a1a2e;
+}
+
+#monitor-table tr:nth-child(even) {
+  background: rgba(15, 52, 96, 0.3);
+}
+
+.val-true {
+  color: #2ecc71;
+  font-weight: 600;
+}
+
+.val-false {
+  color: #e74c3c;
+}
+
+.val-number {
+  color: #f39c12;
+  font-weight: 600;
+}
+
+/* === Modal === */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #16213e;
+  border: 1px solid #0f3460;
+  border-radius: 8px;
+  padding: 20px;
+  min-width: 320px;
+  max-width: 400px;
+}
+
+.modal-content h3 {
+  margin-bottom: 12px;
+  color: #e94560;
+}
+
+.modal-content label {
+  display: block;
+  font-size: 0.8rem;
+  color: #aaa;
+  margin-bottom: 4px;
+  margin-top: 10px;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #0f3460;
+  border-radius: 4px;
+  background: #1a1a2e;
+  color: #e0e0e0;
+  font-size: 0.85rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f3460;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1a5276;
+}

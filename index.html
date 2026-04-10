@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PLC Simulator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>⚡ PLC Simulator</h1>
+    <div class="toolbar">
+      <button id="btn-run" class="btn btn-run" title="Start/Stop scan cycle">▶ Run</button>
+      <button id="btn-add-rung" class="btn" title="Add a new rung">+ Add Rung</button>
+      <button id="btn-clear" class="btn btn-danger" title="Clear all rungs">Clear All</button>
+      <div class="scan-rate">
+        <label for="scan-rate-input">Scan (ms):</label>
+        <input type="number" id="scan-rate-input" value="100" min="10" max="5000" step="10">
+      </div>
+      <div class="status-indicator">
+        <span id="plc-status" class="status-stopped">STOPPED</span>
+        <span id="scan-counter">Scan: 0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="ladder-editor" id="ladder-editor">
+      <h2>Ladder Logic Editor</h2>
+      <div class="element-palette" id="element-palette">
+        <h3>Elements</h3>
+        <div class="palette-item" draggable="true" data-type="no-contact" title="Normally Open Contact">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <line x1="0" y1="20" x2="15" y2="20" stroke="#333" stroke-width="2"/>
+            <line x1="20" y1="5" x2="20" y2="35" stroke="#333" stroke-width="2"/>
+            <line x1="40" y1="5" x2="40" y2="35" stroke="#333" stroke-width="2"/>
+            <line x1="45" y1="20" x2="60" y2="20" stroke="#333" stroke-width="2"/>
+          </svg>
+          <span>NO Contact</span>
+        </div>
+        <div class="palette-item" draggable="true" data-type="nc-contact" title="Normally Closed Contact">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <line x1="0" y1="20" x2="15" y2="20" stroke="#333" stroke-width="2"/>
+            <line x1="20" y1="5" x2="20" y2="35" stroke="#333" stroke-width="2"/>
+            <line x1="40" y1="5" x2="40" y2="35" stroke="#333" stroke-width="2"/>
+            <line x1="22" y1="33" x2="38" y2="7" stroke="#333" stroke-width="2"/>
+            <line x1="45" y1="20" x2="60" y2="20" stroke="#333" stroke-width="2"/>
+          </svg>
+          <span>NC Contact</span>
+        </div>
+        <div class="palette-item" draggable="true" data-type="coil" title="Output Coil">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <line x1="0" y1="20" x2="15" y2="20" stroke="#333" stroke-width="2"/>
+            <circle cx="30" cy="20" r="12" fill="none" stroke="#333" stroke-width="2"/>
+            <line x1="45" y1="20" x2="60" y2="20" stroke="#333" stroke-width="2"/>
+          </svg>
+          <span>Coil</span>
+        </div>
+        <div class="palette-item" draggable="true" data-type="timer" title="Timer On Delay">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <rect x="5" y="5" width="50" height="30" fill="none" stroke="#333" stroke-width="2" rx="3"/>
+            <text x="30" y="24" text-anchor="middle" font-size="11" fill="#333">TON</text>
+          </svg>
+          <span>Timer (TON)</span>
+        </div>
+        <div class="palette-item" draggable="true" data-type="counter" title="Count Up Counter">
+          <svg viewBox="0 0 60 40" width="60" height="40">
+            <rect x="5" y="5" width="50" height="30" fill="none" stroke="#333" stroke-width="2" rx="3"/>
+            <text x="30" y="24" text-anchor="middle" font-size="11" fill="#333">CTU</text>
+          </svg>
+          <span>Counter (CTU)</span>
+        </div>
+      </div>
+      <div class="rungs-container" id="rungs-container">
+        <p class="empty-message">Click "Add Rung" to start programming.</p>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <section class="io-panel" id="io-panel">
+        <h2>I/O Panel</h2>
+        <div class="io-section">
+          <h3>Digital Inputs</h3>
+          <div class="io-grid" id="inputs-grid"></div>
+        </div>
+        <div class="io-section">
+          <h3>Digital Outputs</h3>
+          <div class="io-grid" id="outputs-grid"></div>
+        </div>
+      </section>
+
+      <section class="monitor-panel" id="monitor-panel">
+        <h2>Monitor</h2>
+        <div id="monitor-table-container">
+          <table id="monitor-table">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th>Type</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody id="monitor-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="element-config-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">Configure Element</h3>
+      <div id="modal-body"></div>
+      <div class="modal-actions">
+        <button id="modal-ok" class="btn">OK</button>
+        <button id="modal-cancel" class="btn btn-danger">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/plc-engine.js"></script>
+  <script src="js/ladder-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
